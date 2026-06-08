@@ -1,0 +1,97 @@
+{% extends 'layout.html' %}
+{% block title %}Dashboard | Scam Detector Bot{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fa-solid fa-chart-pie"></i> System Dashboard</h1>
+    <p>Overview of scan statistics and threat intelligence.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-barcode"></i></div>
+        <div class="stat-info">
+            <h3>Total Scans</h3>
+            <p id="total-scans">{{ stats.total }}</p>
+        </div>
+    </div>
+    <div class="stat-card stat-safe">
+        <div class="stat-icon"><i class="fa-solid fa-shield"></i></div>
+        <div class="stat-info">
+            <h3>Safe Messages</h3>
+            <p id="safe-scans">{{ stats.safe }}</p>
+        </div>
+    </div>
+    <div class="stat-card stat-suspicious">
+        <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-info">
+            <h3>Suspicious</h3>
+            <p id="suspicious-scans">{{ stats.suspicious }}</p>
+        </div>
+    </div>
+    <div class="stat-card stat-scam">
+        <div class="stat-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+        <div class="stat-info">
+            <h3>Likely Scams</h3>
+            <p id="scam-scans">{{ stats.likely_scam }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="charts-container">
+    <div class="chart-card">
+        <h2>Classification Distribution</h2>
+        <div class="chart-wrapper">
+            <canvas id="distributionChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Pass stats to JavaScript
+    const dashboardStats = {
+        safe: {{ stats.safe }},
+        suspicious: {{ stats.suspicious }},
+        likely_scam: {{ stats.likely_scam }}
+    };
+    
+    // Initialize chart
+    document.addEventListener('DOMContentLoaded', () => {
+        const ctx = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Safe', 'Suspicious', 'Likely Scam'],
+                datasets: [{
+                    data: [dashboardStats.safe, dashboardStats.suspicious, dashboardStats.likely_scam],
+                    backgroundColor: [
+                        '#10b981', // green
+                        '#f59e0b', // yellow/orange
+                        '#ef4444'  // red
+                    ],
+                    borderColor: '#1e293b',
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#e2e8f0',
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

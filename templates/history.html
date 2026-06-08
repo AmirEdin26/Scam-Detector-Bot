@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+{% block title %}History | Scam Detector Bot{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fa-solid fa-clock-rotate-left"></i> Scan History</h1>
+    <p>Review previously analyzed messages and their classifications.</p>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Message Snippet</th>
+                    <th>Score</th>
+                    <th>Classification</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for scan in scans %}
+                <tr>
+                    <td>{{ scan.scan_date.split('.')[0] }}</td>
+                    <td>{{ scan.category }}</td>
+                    <td class="message-snippet" title="{{ scan.message }}">{{ scan.message[:50] }}{% if scan.message|length > 50 %}...{% endif %}</td>
+                    <td>{{ scan.score }}%</td>
+                    <td>
+                        <span class="badge badge-{{ scan.classification|lower|replace(' ', '-') }}">
+                            {{ scan.classification }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem;">No scans recorded yet. Use the Analyze tool to get started!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

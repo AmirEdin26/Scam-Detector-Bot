@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+{% block title %}About | Scam Detector Bot{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fa-solid fa-circle-info"></i> About This Project</h1>
+    <p>Software Engineering Assignment Documentation</p>
+</div>
+
+<div class="card about-content">
+    <h2>System Overview</h2>
+    <p>The Scam Detector Bot is a rule-based web application designed to help users identify potentially fraudulent messages, such as SMS, emails, job offers, and investment opportunities. It uses keyword matching and contextual rules to calculate a risk score.</p>
+    
+    <h2>Problem Statement</h2>
+    <p>With the rise of digital communication, cyber threats like phishing, smishing, and social engineering scams have become increasingly prevalent. Users often struggle to distinguish between legitimate messages and scams. This tool provides a quick, automated way to assess the risk of a given message.</p>
+    
+    <h2>Objectives</h2>
+    <ul>
+        <li>Provide an easy-to-use interface for analyzing suspicious messages.</li>
+        <li>Implement a rule-based engine to detect common scam indicators.</li>
+        <li>Educate users by providing specific reasons for why a message was flagged.</li>
+        <li>Maintain a history of scans for future reference and statistical overview.</li>
+    </ul>
+
+    <h2>Technologies Used</h2>
+    <ul>
+        <li><strong>Frontend:</strong> HTML5, Vanilla CSS (Custom Design System), JavaScript, Chart.js</li>
+        <li><strong>Backend:</strong> Python, Flask Framework</li>
+        <li><strong>Database:</strong> SQLite</li>
+    </ul>
+
+    <h2>Disclaimer</h2>
+    <div class="alert alert-warning" style="margin-top: 2rem;">
+        <i class="fa-solid fa-triangle-exclamation"></i> 
+        <div>This is an educational project created for a university assignment. It uses a simple rule-based approach and is not a commercial or production-ready security tool. Always exercise your own judgment when dealing with potentially malicious messages.</div>
+    </div>
+</div>
+{% endblock %}

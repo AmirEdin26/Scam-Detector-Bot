@@ -1,0 +1,72 @@
+{% extends 'layout.html' %}
+{% block title %}Analyze Message | Scam Detector Bot{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fa-solid fa-magnifying-glass"></i> Analyze Message</h1>
+    <p>Submit a message, email, or offer to determine its risk level.</p>
+</div>
+
+<div class="analyze-container">
+    <div class="form-card">
+        <form action="{{ url_for('analyze') }}" method="POST">
+            {% if error %}
+            <div class="alert alert-error">
+                <i class="fa-solid fa-circle-exclamation"></i> {{ error }}
+            </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="category">Message Category</label>
+                <select name="category" id="category" class="form-control" required>
+                    <option value="SMS" {% if category == 'SMS' %}selected{% endif %}>SMS</option>
+                    <option value="Email" {% if category == 'Email' %}selected{% endif %}>Email</option>
+                    <option value="WhatsApp Message" {% if category == 'WhatsApp Message' %}selected{% endif %}>WhatsApp Message</option>
+                    <option value="Job Offer" {% if category == 'Job Offer' %}selected{% endif %}>Job Offer</option>
+                    <option value="Investment Opportunity" {% if category == 'Investment Opportunity' %}selected{% endif %}>Investment Opportunity</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message Content</label>
+                <textarea name="message" id="message" rows="8" class="form-control" placeholder="Paste the suspicious message here..." required>{{ message if message else '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-satellite-dish"></i> Start Scan
+            </button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="result-card fade-in">
+        <h2>Analysis Results</h2>
+        
+        <div class="score-container">
+            <div class="score-circle score-{{ result.classification|lower|replace(' ', '-') }}">
+                <div class="score-value">{{ result.score }}<span class="percent">%</span></div>
+            </div>
+            <div class="score-details">
+                <h3>Risk Level</h3>
+                <div class="badge badge-{{ result.classification|lower|replace(' ', '-') }}">
+                    {{ result.classification }}
+                </div>
+            </div>
+        </div>
+
+        <div class="reasons-container">
+            <h3><i class="fa-solid fa-list-check"></i> Detection Reasons</h3>
+            {% if result.reasons %}
+            <ul class="reasons-list">
+                {% for reason in result.reasons %}
+                <li><i class="fa-solid fa-caret-right text-accent"></i> {{ reason }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No specific reasons identified.</p>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
